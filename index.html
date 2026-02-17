@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mere Pyaare Dost Ke Liye 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --gold: #D4A017;
+      --deep-red: #8B0000;
+      --cream: #FFF8EC;
+      --dark-brown: #3B1A00;
+      --rose: #E8365D;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--dark-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Noto Serif', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,107,0,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(212,160,23,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(232,54,93,0.1) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .flowers-top, .flowers-bottom {
+      text-align: center;
+      font-size: 2.2rem;
+      letter-spacing: 12px;
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+    .flowers-bottom { animation-delay: 1.5s; margin-top: 10px; margin-bottom: 0; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .letter-card {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 52px 56px;
+      position: relative;
+      box-shadow:
+        0 0 0 6px var(--gold),
+        0 0 0 12px var(--saffron),
+        0 0 0 18px var(--gold),
+        0 30px 80px rgba(0,0,0,0.6);
+      animation: cardIn 1s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .corner {
+      position: absolute;
+      font-size: 1.6rem;
+      color: var(--saffron);
+      line-height: 1;
+    }
+    .corner.tl { top: 6px; left: 8px; }
+    .corner.tr { top: 6px; right: 8px; transform: scaleX(-1); }
+    .corner.bl { bottom: 6px; left: 8px; transform: scaleY(-1); }
+    .corner.br { bottom: 6px; right: 8px; transform: scale(-1,-1); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .divider span { color: var(--gold); font-size: 1.2rem; }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .om-symbol {
+      font-size: 3rem;
+      color: var(--saffron);
+      display: block;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(255,107,0,0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); text-shadow: 0 2px 8px rgba(255,107,0,0.4); }
+      50% { transform: scale(1.08); text-shadow: 0 4px 20px rgba(255,107,0,0.7); }
+    }
+
+    .letter-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--deep-red);
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 0 rgba(212,160,23,0.3);
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 4px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .letter-date {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--saffron);
+      margin-bottom: 24px;
+      font-style: italic;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .greeting {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--deep-red);
+      margin-bottom: 18px;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .letter-body {
+      color: #3B1A00;
+      font-size: 1.05rem;
+      line-height: 1.95;
+      text-align: justify;
+      animation: fadeUp 0.8s 0.7s ease both;
+    }
+
+    .letter-body p { margin-bottom: 18px; }
+
+    .highlight {
+      color: var(--deep-red);
+      font-weight: 600;
+    }
+
+    .prayer-box {
+      background: linear-gradient(135deg, rgba(255,107,0,0.08), rgba(212,160,23,0.12));
+      border-left: 4px solid var(--saffron);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin: 24px 0;
+      font-size: 1rem;
+      color: var(--dark-brown);
+      line-height: 1.9;
+      font-style: italic;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+    .prayer-box .emoji-row {
+      font-style: normal;
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .letter-closing {
+      margin-top: 28px;
+      text-align: right;
+      animation: fadeUp 0.8s 1s ease both;
+    }
+    .letter-closing .yours {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .letter-closing .signature {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-red);
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .stamp {
+      position: absolute;
+      bottom: 60px;
+      left: 50px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--saffron);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--saffron);
+      text-align: center;
+      letter-spacing: 1px;
+      transform: rotate(-15deg);
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+
+    @media(max-width:600px) {
+      .letter-card { padding: 36px 26px; }
+      .letter-title { font-size: 1.5rem; }
+      .stamp { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="flowers-top">💛🌼🧡🌼💛🌼🧡</div>
+
+    <div class="letter-card">
+      <div class="corner tl">✧</div>
+      <div class="corner tr">✧</div>
+      <div class="corner bl">✧</div>
+      <div class="corner br">✧</div>
+
+      <div class="letter-header">
+        <span class="om-symbol">ॐ</span>
+        <h1 class="letter-title">Mere Pyaare Dost Ke Liye 💛</h1>
+        <p class="subtitle">My Dearest Friend · Dil Ki Baat</p>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span>🪔</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="letter-date">📅 Date: 17th February, 2026</div>
+
+      <p class="greeting">Mere sabse pyaare aur khaas dost,</p>
+
+      <div class="letter-body">
+        <p>
+          Aaj main bas yeh likhna chahta/chahti tha ki aap mere liye kitne important hain. 
+          Pichle kuch dinon se mujhe mehsoos ho raha hai ki <span class="highlight">shayad aap kuch pareshaan lag rahe hain.</span>
+          Main bilkul bhi intrude nahi karna chahta/chahti, lekin agar aap theek nahi hain, 
+          toh bas yeh jaanna chahta/chahti tha ki main yahan hoon aapke liye.
+        </p>
+
+        <p>
+          Aap mere sabse kareeb aur bharosemand dost hain — 
+          <span class="highlight">aapse kuch bhi share karna mere liye hamesha easy raha hai.</span>
+          Agar aap comfortable feel karein, toh please mujhe bataiye. Agar koi baat hai jo 
+          aapko pareshaan kar rahi hai, ya agar bas mann thoda bhaari hai, 
+          toh main sunne ke liye hamesha taiyaar hoon. Bilkul bina kisi judgment ke, 
+          bas ek dost ki tarah.
+        </p>
+      </div>
+
+      <div class="prayer-box">
+        "Agar aap share karna chahein, toh main yahan hoon. 
+        Hum dono milkar har problem ka solution nikaalte aaye hain, 
+        aur iss baar bhi nikal lenge. Aap akele nahi hain, please yeh hamesha yaad rakhiyega."
+        <span class="emoji-row">💬 🫂 💛</span>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          Hamari dosti mein kabhi koi formality nahi thi aur na hi kabhi hogi — 
+          <span class="highlight">agar aap baat karna chahein, toh bas mujhe bataa dijiye.</span>
+          Main hamesha, har waqt aapke saath hoon. Chahe kuch bhi ho, 
+          aap mujhse baat kar sakte hain.
+        </p>
+        <p>
+          Aur haan, yeh baat hamesha yaad rakhiyega — 
+          <span class="highlight">aap mere sabse pyaare dost the, hain, aur hamesha rahenge. 💛</span>
+          Aapki khushi aur aapka sukoon mere liye sab kuch hai.
+        </p>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span>🌼</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="letter-closing">
+        <p class="yours">Aapka apna dost,</p>
+        <p class="signature">— [Your Name]</p>
+      </div>
+
+      <div class="stamp">Best<br>Friend<br>Forever 💛</div>
+    </div>
+
+    <div class="flowers-bottom">🧡🌼💛🧡🌼💛🧡</div>
+  </div>
+</body>
+</html>
